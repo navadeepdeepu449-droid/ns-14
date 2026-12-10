@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Secret Box | Birthday Surprise</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <!-- INTRO -->
+    <section id="intro" class="screen intro">
+        <div class="intro-content">
+            <div class="top-label">A CLASSIFIED BIRTHDAY EXPERIENCE</div>
+
+            <div class="lock-icon">🔐</div>
+
+            <h1>THE SECRET<br><span>BOX</span></h1>
+
+            <p>A mysterious little world has been created for my little one.
+
+            <button class="gold-btn" onclick="showVault()">
+                UH WANNA SEE IT BABE👀
+                A GENTLE TOUCH HERE
+            </button>
+
+            <div class="bottom-label">AUTHORIZED FOR ONE SPECIAL PERSON ONLY</div>
+        </div>
+    </section>
+
+
+    <!-- PASSWORD VAULT -->
+    <section id="vault" class="screen vault hidden">
+        <div class="vault-circle">
+            <div class="vault-lock">🔒</div>
+        </div>
+
+        <p class="top-label">SECURITY SYSTEM ACTIVATED</p>
+
+        <h2>ENTER THE SECRET CODE</h2>
+
+        <p class="subtext">Only the birthday girl can unlock this world.</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter secret password"
+            autocomplete="off"
+        >
+
+        <button class="gold-btn" onclick="unlockVault()">
+            UNLOCK THE VAULT
+        </button>
+
+        <p id="passwordMessage"></p>
+        <p class="hint">Hint: The name of the birthday princess 💗</p>
+    </section>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main id="mainContent" class="hidden">
+
+        <header class="header">
+            <div class="logo">THE SECRET BOX ✦</div>
+            <div class="header-tag">SPECIAL ACCESS GRANTED</div>
+        </header>
+
+        <section class="dashboard hero">
+            <div class="hero-content">
+                <p class="top-label">WELCOME TO YOUR SECRET WORLD</p>
+
+                <h1>HELLO,<br><span>PRINCESS 💗</span></h1>
+
+                <p>
+                 THIS IS JUST A SMALL SURPRISE AMMU
+                 GO ON EXPLORE IT.
+                
+                </p>
+
+                <button class="gold-btn" onclick="goTo('memories')">
+                    START YOUR ADVENTURE ↓
+                </button>
+            </div>
+
+            <div class="treasure-visual">
+                <div class="treasure-glow"></div>
+                <div class="treasure">🎁</div>
+                <div class="treasure-caption">A WORLD OF SURPRISES</div>
+            </div>
+        </section>
+
+
+        <!-- MEMORIES -->
+        <section id="memories" class="content-section">
+            <p class="top-label">SECRET FILE 001</p>
+
+            <h2>THE MEMORY <span>VAULT</span></h2>
+
+            <p class="subtext">
+                Every picture holds a little piece of happiness.
+            </p>
+
+            <div class="memory-grid">
+
+                <div class="memory-card">
+                    <div class="file-label">MEMORY_001</div>
+                    <img src="photo1.jpg" alt="Memory one">
+                    <p>My favourite smile ♡</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="file-label">MEMORY_002</div>
+                    <img src="photo2.jpg" alt="Memory two">
+                    <p>A beautiful moment</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="file-label">MEMORY_003</div>
+                    <img src="photo3.jpg" alt="Memory three">
+                    <p>Simply unforgettable</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="file-label">MEMORY_004</div>
+                    <img src="photo4.jpg" alt="Memory four">
+                    <p>My special person</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MINI GAME -->
+        <section id="game" class="content-section game-section">
+
+            <p class="top-label">SECRET FILE 002</p>
+
+            <h2>THE HEART <span>CHALLENGE</span></h2>
+
+            <p class="subtext">
+                Catch five hearts to unlock your next surprise!
+            </p>
+
+            <div class="game-board" id="gameBoard">
+
+                <div class="game-instructions" id="gameInstructions">
+                    <div class="game-heart">💗</div>
+                    <p>Ready for a little challenge?</p>
+
+                    <button class="gold-btn" onclick="startGame()">
+                        START GAME
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="game-score">
+                HEARTS COLLECTED: <span id="score">0</span> / 14
+            </div>
+
+            <p id="gameMessage"></p>
+
+        </section>
+
+
+        <!-- MYSTERY GIFT -->
+        <section id="gift" class="content-section gift-section">
+
+            <p class="top-label">SECRET FILE 003</p>
+
+            <h2>THE MYSTERY <span>GIFT</span></h2>
+
+            <p class="subtext">
+                One little gift. A million little feelings.
+            </p>
+
+            <div class="mystery-gift" id="mysteryGift" onclick="openMysteryGift()">
+                <div class="gift-emoji">🎁</div>
+                <div class="gift-text">TAP TO OPEN</div>
+            </div>
+
+            <div id="mysteryMessage" class="hidden surprise-message">
+                <h3>YOU ARE THE REAL GIFT! 💗</h3>
+                <p>
+                    Some gifts come wrapped in ribbons.
+                    Some arrive as beautiful moments.
+                    And some are simply people who make
+                    life a little brighter.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- CAKE -->
+        <section id="cake" class="content-section cake-section">
+
+            <p class="top-label">SECRET FILE 004</p>
+
+            <h2>MAKE A <span>WISH</span></h2>
+
+            <p class="subtext">
+                This cake is waiting for its birthday princess.
+            </p>
+
+            <div class="cake">
+                
+<div class="cake-candles">
+
+    <div class="candle">
+        <div class="flame"></div>
+    </div>
+
+    <div class="candle">
+        <div class="flame"></div>
+    </div>
+
+    <div class="candle">
+        <div class="flame"></div>
+    </div>
+
+</div>
+
+
+                <div class="cake-top"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-bottom"></div>
+                <div class="cake-plate"></div>
+            </div>
+
+            <button class="gold-btn" id="blowButton" onclick="blowCandles()">
+                BLOW OUT THE CANDLES ✨
+            </button>
+
+            <p id="cakeMessage"></p>
+
+        </section>
+
+
+        <!-- LETTER -->
+        <section id="letter" class="content-section letter-section">
+
+            <p class="top-label">SECRET FILE 005</p>
+
+            <h2>A MESSAGE <span>FOR YOU</span></h2>
+
+            <div class="letter-box" id="letterBox">
+
+                <div class="letter-front">
+                    <div class="letter-seal">♥</div>
+                    <h3>CONFIDENTIAL</h3>
+                    <p>OPEN WHENEVER YOU'RE READY</p>
+
+                    <button class="gold-btn" onclick="openLetter()">
+                        OPEN MY LETTER
+                    </button>
+                </div>
+
+                <div class="letter-content hidden" id="letterContent">
+
+                    <h3>Dear Princess, 💗</h3>
+
+                    <p>
+                        Happy Birthday to the most special person!
+
+                        I hope this new chapter of your life is
+                        filled with beautiful memories, happiness,
+                        laughter and everything you've ever wished for.
+
+                        Never forget how special you are.
+                        Keep smiling, keep shining and always
+                        be the wonderful person you are.
+
+                        Today is your day, so enjoy every second
+                        of it. You deserve all the happiness
+                        in this world.
+                    </p>
+
+                    <span>With lots of love ♡</span>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FINAL REVEAL -->
+        <section id="final" class="content-section final-section">
+
+            <div class="final-glow"></div>
+
+            <p class="top-label">THE SECRET HAS BEEN REVEALED</p>
+
+            <h1>HAPPY<br><span>BIRTHDAY</span></h1>
+
+            <div class="final-photo">
+                <img src="photo5.jpg" alt="Birthday princess">
+                <div class="photo-heart">♥</div>
+            </div>
+
+            <h2>MY PRINCESS 💗</h2>
+
+            <p>
+                Today,THATS 14TH DECEMBER 2026.
+                THATS MY FAVOURITE SOUL'S BIRTHDAY😭🧿
+                HAPPU BIRTHDAY KANDHA❤️
+                I LOVE YOU SO MUCH DEAR🤍🫶
+    
+            </p>
+
+            <h3>JUST MADE ONLY FOR UH JAAAN
+
+            <button class="gold-btn" onclick="celebrateAgain()">
+                CELEBRATE AGAIN 🎉
+            </button>
+
+            <div class="final-footer">
+                MADE WITH LOVE • JUST FOR YOU
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
